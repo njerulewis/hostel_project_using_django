@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Centered form container */
+  .booking-form-container {
+    background-color: #007bff; /* blue */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 400px;
+    margin: auto; /* centers vertically and horizontally */
+    color: white;
+  }
+
+  .booking-form-container h3 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  label {
+    color: white;
+    font-weight: bold;
+  }
+
+  input {
+    width: 100%;
+    border: none;
+    border-radius: 5px;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+  }
+
+  button {
+    background-color: orange;
+    border: none;
+    color: white;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  button:hover {
+    opacity: 0.9;
+  }
+
+  /* Sticky footer */
+  footer {
+    background-color: #343a40;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+  }
+</style>
+
+<div class="booking-form-container">
+  <h3>Book {{ hostel.name }}</h3>
+  <form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label">Phone Number</label>
+      {{ form.phone_number }}
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Booking Fee (Ksh)</label>
+      {{ form.booking_fee }}
+    </div>
+    <button type="submit">Pay</button>
+  </form>
+</div>
+
+<!-- <footer>
+  <p>&copy; 2025 Hostel Booking System. All rights reserved.</p>
+</footer> -->
+{% endblock %}

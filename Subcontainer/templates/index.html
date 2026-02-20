@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+
+{% block content %}
+<h2 class="mb-4">Available Hostels</h2>
+<div class="row">
+  {% for hostel in hostels %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100">
+      {% if hostel.image %}
+      <img src="{{ hostel.image.url }}" class="card-img-top" alt="{{ hostel.name }}">
+      {% else %}
+      <img src="{% static 'images/default.jpg' %}" class="card-img-top" alt="No image">
+      {% endif %}
+     <div class="card-body">
+  <h5 class="card-title">{{ hostel.name }}</h5>
+  <p class="card-text"><strong>Location:</strong> {{ hostel.location }}</p>
+  <p class="card-text"><strong>Price:</strong> Ksh {{ hostel.price }}</p>
+  <p class="card-text"><strong>House Type:</strong> {{ hostel.get_house_type_display }}</p>
+  <p class="card-text"><strong>Amenities:</strong> {{ hostel.amenities }}</p>
+</div>
+
+      <div class="card-footer text-center">
+      <a href="{% url 'book_hostel' hostel.id %}" class="btn btn-primary">Book House</a>
+
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No hostels available at the moment.</p>
+  {% endfor %}
+</div>
+{% endblock %}
